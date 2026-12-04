@@ -29,7 +29,34 @@ Blog tổng hợp về game, tool, lập trình và những thứ mình làm. Đ
 
 Mở `https://laublog.vercel.app/admin/`, đăng nhập GitHub, chọn "Bài viết" → "Bài mới", điền tiêu đề, ngày, mô tả, chuyên mục, thẻ rồi viết nội dung Markdown và bấm Publish. Decap sẽ tự commit file bài vào thư mục `content/posts/` trong repo, Vercel tự deploy lại sau khoảng 1 phút.
 
-> **Lưu ý thật về OAuth:** Decap dùng backend GitHub cần đăng nhập OAuth. GitHub không cho đăng nhập trực tiếp từ trang tĩnh, nên khi chạy trên Vercel cần thêm **một OAuth provider bên ngoài** (ví dụ một OAuth app nhỏ kiểu `netlify-cms-github-oauth-provider` tự host, hoặc dùng dịch vụ OAuth cho Decap). Chưa cấu hình OAuth provider thì trang `/admin` mở và tải cấu hình bình thường nhưng **chưa đăng nhập được**. Đây là giới hạn của Decap + GitHub, không phải lỗi của blog. Trong lúc chưa có OAuth provider, dùng Cách 2 bên dưới.
+> **Điều kiện để đăng nhập được:** trang admin đã có sẵn OAuth provider tích hợp ngay trong app Next.js (`/api/auth` + `/api/callback`), không cần dịch vụ OAuth bên ngoài. Nhưng GitHub yêu cầu mỗi trang web tự đăng ký một **OAuth App** riêng, nên Blake phải làm một lần thủ tục ở mục **"Thiết lập đăng nhập GitHub cho trang admin (làm 1 lần)"** ngay dưới đây. Chưa làm bước đó thì bấm đăng nhập sẽ hiện trang báo "Chưa cấu hình đăng nhập GitHub" (không còn lỗi `not found` như trước). Trong lúc chưa thiết lập, dùng Cách 2 bên dưới.
+
+### Thiết lập đăng nhập GitHub cho trang admin (làm 1 lần)
+
+**Bước 1 — Tạo GitHub OAuth App**
+
+1. Vào GitHub → ảnh đại diện → **Settings** → **Developer settings** → **OAuth Apps** → **New OAuth App**.
+2. Điền:
+   - **Application name:** `Lẩu Blog Admin` (tên gì cũng được)
+   - **Homepage URL:** `https://laublog.vercel.app`
+   - **Authorization callback URL:** `https://laublog.vercel.app/api/callback` — phải đúng từng ký tự, sai là GitHub báo lỗi redirect.
+3. Bấm **Register application**. Ở trang vừa tạo, ghi lại **Client ID** (hiện sẵn). Bấm **Generate a new client secret** để lấy **Client Secret**.
+
+**Bước 2 — Đưa Client ID và Client Secret vào Vercel**
+
+1. Vào Vercel → project **laublog** → **Settings** → **Environment Variables**.
+2. Thêm biến thứ nhất: Name = `OAUTH_GITHUB_CLIENT_ID`, Value = Client ID vừa lấy, chọn môi trường **Production**.
+3. Thêm biến thứ hai: Name = `OAUTH_GITHUB_CLIENT_SECRET`, Value = Client Secret vừa lấy, chọn môi trường **Production**.
+
+> Client Secret chỉ dán vào ô Value trên Vercel và ô của GitHub — **không dán vào chat, không ghi vào code hay file nào trong repo**.
+
+**Bước 3 — Redeploy**
+
+Vào Vercel → project **laublog** → **Deployments** → bấm `⋯` ở deployment mới nhất → **Redeploy**, chờ trạng thái READY. Biến môi trường chỉ có hiệu lực sau lần deploy này.
+
+**Bước 4 — Đăng nhập thử**
+
+Mở `https://laublog.vercel.app/admin/`, bấm **Đăng nhập bằng GitHub**, GitHub sẽ hỏi cấp quyền cho OAuth App vừa tạo (quyền `repo` + `user` để Decap commit bài viết vào repo) → bấm **Authorize**. Đăng nhập xong là viết và Publish bài được ngay trên điện thoại; mỗi bài Publish là một commit vào `content/posts/` trong repo này.
 
 ### Cách 2 — Viết file Markdown (nhờ Muse hoặc tự commit)
 
@@ -66,4 +93,4 @@ npm run start   # chạy bản production sau khi build
 
 ## Trạng thái
 
-Bản local đã build và kiểm chứng. Muốn lên mạng cần hai bước: (1) tạo repo trống public `khahdihdz/laublog` trên GitHub (không tick README/.gitignore/license), (2) đẩy code lên và tạo project Vercel nối với repo, gắn tên miền `laublog.vercel.app`.
+Đã live tại https://laublog.vercel.app (project Vercel `laublog` nối repo này, nhánh `main` — push lên `main` là Vercel tự deploy lại). OAuth provider cho trang admin đã tích hợp sẵn trong code (`/api/auth`, `/api/callback`); còn chờ Blake làm thủ tục một lần ở mục "Thiết lập đăng nhập GitHub cho trang admin" phía trên để đăng nhập admin dùng được.

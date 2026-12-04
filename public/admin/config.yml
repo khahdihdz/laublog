@@ -2,6 +2,11 @@ backend:
   name: github
   repo: khahdihdz/laublog
   branch: main
+  # OAuth provider nằm ngay trong app Next.js này (app/api/auth + app/api/callback),
+  # không dùng dịch vụ OAuth ngoài. base_url trỏ về chính trang web,
+  # Decap mở popup tới {base_url}/{auth_path} khi bấm đăng nhập GitHub.
+  base_url: https://laublog.vercel.app
+  auth_path: api/auth
 
 # Ảnh tải lên từ trang admin sẽ nằm trong repo, thư mục public/images/uploads
 media_folder: "public/images/uploads"
