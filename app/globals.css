@@ -43,20 +43,44 @@ img { max-width: 100%; height: auto; }
 }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap;
+  gap: 12px; padding-top: 10px; padding-bottom: 10px; flex-wrap: nowrap;
 }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); min-width: 0; }
-.brand img { border-radius: 9px; display: block; }
+.brand img { border-radius: 9px; display: block; flex: none; }
 .brand:hover { text-decoration: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
 .brand-name { font-size: 1.35rem; font-weight: 800; }
 .brand-tag { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.main-nav { display: flex; gap: 4px; flex-wrap: wrap; }
-.main-nav a {
-  color: var(--text); padding: 6px 10px; border-radius: 999px; font-size: 0.92rem;
+
+/* Header menu (thu gọn mọi mục vào một nút Menu, giống FindMusik) */
+.header-menu { position: relative; flex: none; }
+.menu-button {
+  border: 1px solid var(--border); background: var(--surface-muted); color: var(--text);
+  min-width: 44px; min-height: 44px; border-radius: 12px; cursor: pointer;
+  font-size: 1.25rem; line-height: 1; display: flex; align-items: center; justify-content: center;
 }
-.main-nav a:hover { background: var(--surface-muted); text-decoration: none; }
+.menu-button:hover { outline: 2px solid var(--accent-2); }
+.menu-panel {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 40;
+  width: min(300px, calc(100vw - 32px));
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  padding: 8px; display: flex; flex-direction: column;
+}
+.menu-heading {
+  margin: 6px 12px 2px; font-size: 0.78rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
+}
+.menu-link {
+  display: flex; align-items: center; min-height: 44px;
+  padding: 10px 12px; border-radius: 10px; color: var(--text); font-size: 0.98rem;
+}
+.menu-link:hover { background: var(--surface-muted); text-decoration: none; }
+.menu-sep { border-top: 1px solid var(--border); margin: 6px 4px; }
+.menu-theme-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 4px 4px 4px 12px; color: var(--text); font-size: 0.98rem;
+}
 .theme-toggle {
   border: 1px solid var(--border); background: var(--surface-muted); color: var(--text);
   width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1rem; flex: none;
@@ -97,6 +121,10 @@ img { max-width: 100%; height: auto; }
   background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
   padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
 }
+.post-thumb { display: block; border-radius: 12px; overflow: hidden; background: var(--surface-muted); }
+.post-thumb img {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+}
 .post-card h3 { margin: 0; font-size: 1.12rem; overflow-wrap: anywhere; }
 .post-card h3 a { color: var(--text); }
 .post-card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
@@ -108,24 +136,53 @@ img { max-width: 100%; height: auto; }
 .tag { font-size: 0.8rem; color: var(--muted); }
 .empty { color: var(--muted); padding: 24px 0 40px; }
 
-/* Post page */
-.post { padding: 28px 0 40px; max-width: 720px; }
+/* Post page — tự động căn lề 2 bên cho mọi bài viết qua layout chung này.
+   .wrap đã có lề 16px; .post cộng thêm 4px mỗi bên = chữ cách mép màn hình 20px ở điện thoại.
+   Ở máy tính, cột chữ tối đa 720px và tự căn giữa (margin-inline: auto). */
+.post { padding: 28px 4px 40px; max-width: 720px; margin-inline: auto; min-width: 0; }
 .post h1 { font-size: 1.9rem; line-height: 1.3; margin: 10px 0; overflow-wrap: anywhere; }
 .post-desc { color: var(--muted); font-size: 1.05rem; }
-.post-body { margin-top: 20px; overflow-wrap: anywhere; }
+.post-body { margin-top: 20px; overflow-wrap: anywhere; min-width: 0; }
 .post-body h2 { margin-top: 1.6em; }
-.post-body pre { overflow-x: auto; background: var(--surface-muted); padding: 12px; border-radius: 10px; }
+.post-body img { max-width: 100%; height: auto; border-radius: 10px; }
+.post-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.post-body th, .post-body td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+.post-body pre { overflow-x: auto; max-width: 100%; background: var(--surface-muted); padding: 12px; border-radius: 10px; }
 .post-body code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; }
 .post-body blockquote { border-left: 3px solid var(--accent-2); margin-left: 0; padding-left: 14px; color: var(--muted); }
 .back-link { display: inline-block; margin-bottom: 8px; }
 
 /* Footer */
-.site-footer { border-top: 1px solid var(--border); margin-top: 12px; padding: 22px 0 30px; color: var(--muted); font-size: 0.92rem; }
-.footer-meta { margin-top: 6px; }
+.site-footer {
+  border-top: 1px solid var(--border); margin-top: 12px;
+  background: var(--surface); color: var(--muted); font-size: 0.92rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 28px;
+  padding-top: 28px; padding-bottom: 24px;
+}
+.footer-brand .brand-name { font-size: 1.2rem; }
+.footer-desc { margin: 10px 0 0; max-width: 380px; }
+.footer-col h3 {
+  margin: 4px 0 10px; font-size: 0.85rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--text);
+}
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.footer-col a {
+  color: var(--muted); display: inline-flex; align-items: center;
+  min-height: 32px; padding: 3px 0;
+}
+.footer-col a:hover { color: var(--accent); text-decoration: none; }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 14px; padding-bottom: 20px;
+  display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap;
+  font-size: 0.85rem;
+}
 
 @media (max-width: 560px) {
   .hero h1 { font-size: 1.55rem; }
   .brand-tag { display: none; }
-  .main-nav a { padding: 5px 7px; font-size: 0.85rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 18px; }
+  .footer-bottom { flex-direction: column; }
   .post h1 { font-size: 1.5rem; }
 }

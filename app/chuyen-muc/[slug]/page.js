@@ -39,6 +39,9 @@ export default async function CategoryPage({ params }) {
         <div className="post-list" style={{ marginTop: 20 }}>
           {posts.map((p) => (
             <article key={p.slug} className="post-card">
+              <Link href={`/bai/${p.slug}`} className="post-thumb" aria-label={p.title}>
+                <img src={p.image || "/og-image.png"} alt={p.title} loading="lazy" />
+              </Link>
               <div className="post-meta">
                 <span className="cat-badge">{cat.name}</span>
                 <time dateTime={p.date || ""}>{formatDate(p.date)}</time>

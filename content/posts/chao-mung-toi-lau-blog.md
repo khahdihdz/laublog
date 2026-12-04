@@ -3,6 +3,7 @@ title: "Chào mừng tới Lẩu Blog — mỗi bài một món, nhúng chung m�
 date: 2026-12-05
 description: "Lẩu Blog là blog tổng hợp về game, tool, lập trình và những thứ mình làm. Bài này giới thiệu thực đơn của blog và cách đọc cho đỡ lạc."
 category: doi-song
+image: "/og-image.png"
 tags: ["ra-mat", "lau-blog"]
 ---
 

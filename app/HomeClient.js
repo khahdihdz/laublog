@@ -59,6 +59,9 @@ export default function HomeClient({ posts, categories }) {
         <div className="post-list">
           {filtered.map((p) => (
             <article key={p.slug} className="post-card">
+              <Link href={`/bai/${p.slug}`} className="post-thumb" aria-label={p.title}>
+                <img src={p.image || "/og-image.png"} alt={p.title} loading="lazy" />
+              </Link>
               <div className="post-meta">
                 <Link className="cat-badge" href={`/chuyen-muc/${p.category}`}>
                   {catName(p.category)}

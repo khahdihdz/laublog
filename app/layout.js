@@ -1,7 +1,7 @@
 import "./globals.css";
 import Link from "next/link";
 import { SITE, CATEGORIES } from "@/lib/posts";
-import ThemeToggle from "./ThemeToggle";
+import HeaderMenu from "./HeaderMenu";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -47,28 +47,57 @@ export default function RootLayout({ children }) {
                 <span className="brand-tag">{SITE.tagline}</span>
               </span>
             </Link>
-            <div className="header-actions">
-              <nav className="main-nav" aria-label="Chuyên mục">
-                {CATEGORIES.map((c) => (
-                  <Link key={c.slug} href={`/chuyen-muc/${c.slug}`}>
-                    {c.name}
-                  </Link>
-                ))}
-              </nav>
-              <ThemeToggle />
-            </div>
+            <HeaderMenu categories={CATEGORIES} />
           </div>
         </header>
         <main className="wrap">{children}</main>
         <footer className="site-footer">
-          <div className="wrap">
-            <p>
-              <strong>Lẩu Blog</strong> — {SITE.description}
-            </p>
-            <p className="footer-meta">
-              © {new Date().getFullYear()} {SITE.author} ·{" "}
-              <a href="/rss.xml">RSS</a> · <a href="/admin/">Viết bài (Admin)</a>
-            </p>
+          <div className="wrap footer-grid">
+            <div className="footer-brand">
+              <Link href="/" className="brand" aria-label="Lẩu Blog — trang chủ">
+                <img src="/logo.png" alt="" width="40" height="40" />
+                <span className="brand-text">
+                  <span className="brand-name">Lẩu Blog</span>
+                  <span className="brand-tag">{SITE.tagline}</span>
+                </span>
+              </Link>
+              <p className="footer-desc">
+                Blog tổng hợp về game, tool, lập trình và những thứ mình làm.
+              </p>
+            </div>
+            <nav className="footer-col" aria-label="Thực đơn chuyên mục">
+              <h3>Thực đơn</h3>
+              <ul>
+                {CATEGORIES.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={`/chuyen-muc/${c.slug}`}>{c.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav className="footer-col" aria-label="Liên kết">
+              <h3>Liên kết</h3>
+              <ul>
+                <li>
+                  <Link href="/">Trang chủ</Link>
+                </li>
+                <li>
+                  <a href="/rss.xml">RSS</a>
+                </li>
+                <li>
+                  <a href="/sitemap.xml">Sitemap</a>
+                </li>
+                <li>
+                  <a href="/admin/">Viết bài (Admin)</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div className="wrap footer-bottom">
+            <span>
+              © {new Date().getFullYear()} Lẩu Blog · {SITE.author}
+            </span>
+            <span>{SITE.tagline} 🍲</span>
           </div>
         </footer>
       </body>

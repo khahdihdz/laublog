@@ -1,17 +1,10 @@
 ---
-title: FindMusik — webapp nhận diện bài hát kiểu Shazam, chạy ngay trên trình duyệt
+title: "FindMusik — webapp nhận diện bài hát kiểu Shazam, chạy ngay trên trình duyệt"
 date: 2026-12-04
-description: Nghe một giai điệu lạ mà không biết tên bài? FindMusik cho bạn ghi
-  âm 10 giây hoặc tải file nhạc lên để tìm tên bài, kèm link nghe trên Apple
-  Music, Spotify, Deezer và YouTube.
+description: "Nghe một giai điệu lạ mà không biết tên bài? FindMusik cho bạn ghi âm 10 giây hoặc tải file nhạc lên để tìm tên bài, kèm link nghe trên Apple Music, Spotify, Deezer và YouTube."
 category: tool
-tags:
-  - findmusik
-  - webapp
-  - nhan-dien-nhac
-  - audd
-  - acoustid
-image: https://raw.githubusercontent.com/khahdihdz/timnhac/refs/heads/main/assets/og-image.png
+image: "/images/posts/findmusik-thumbnail.png"
+tags: ["findmusik", "webapp", "nhan-dien-nhac", "audd", "acoustid"]
 ---
 
 Nghe nhạc hay mà không biết tên bài là chuyện ai cũng từng gặp. **FindMusik** là webapp mình vừa làm xong để giải quyết đúng việc đó — nhận diện bài hát kiểu Shazam, chạy ngay trên trình duyệt điện thoại, không cần cài ứng dụng.
