@@ -3,10 +3,13 @@ backend:
   repo: khahdihdz/laublog
   branch: main
   # OAuth provider nằm ngay trong app Next.js này (app/api/auth + app/api/callback),
-  # không dùng dịch vụ OAuth ngoài. base_url trỏ về chính trang web,
-  # Decap mở popup tới {base_url}/{auth_path} khi bấm đăng nhập GitHub.
+  # không dùng dịch vụ OAuth ngoài. base_url trỏ về chính trang web.
+  # Decap 3.6.2 mở popup tới {base_url}/{auth_endpoint}?provider=github&site_id=<host>&scope=repo
+  # — trường nó thật sự đọc là auth_endpoint (bản trước ghi auth_path nên bị
+  # Decap bỏ qua, nó dùng mặc định "auth" và mở /auth thành 404; route /auth
+  # nay cũng đã có để dự phòng). Callback của OAuth App vẫn là /api/callback.
   base_url: https://laublog.vercel.app
-  auth_path: api/auth
+  auth_endpoint: api/auth
 
 # Ảnh tải lên từ trang admin sẽ nằm trong repo, thư mục public/images/uploads
 media_folder: "public/images/uploads"
