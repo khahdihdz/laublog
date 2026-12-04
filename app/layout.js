@@ -25,7 +25,7 @@ export const metadata = {
     description: SITE.description,
     images: ["/og-image.png"],
   },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/logo.png", apple: "/logo.png" },
   alternates: { types: { "application/rss+xml": "/rss.xml" } },
 };
 
@@ -41,7 +41,7 @@ export default function RootLayout({ children }) {
         <header className="site-header">
           <div className="wrap header-inner">
             <Link href="/" className="brand" aria-label="Lẩu Blog — trang chủ">
-              <img src="/logo.svg" alt="" width="40" height="40" />
+              <img src="/logo.png" alt="" width="40" height="40" />
               <span className="brand-text">
                 <span className="brand-name">Lẩu Blog</span>
                 <span className="brand-tag">{SITE.tagline}</span>

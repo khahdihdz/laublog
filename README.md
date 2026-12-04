@@ -1,11 +1,21 @@
 # Lẩu Blog
 
+![Ảnh thumbnail Lẩu Blog](public/og-image.png)
+
 **Lẩu Blog** — *Mỗi bài một món, nhúng chung một nồi.*
 
 Blog tổng hợp về game, tool, lập trình và những thứ mình làm. Đây không phải blog ẩm thực — "lẩu" là ẩn dụ cho một blog nhiều chủ đề nhúng chung một nồi.
 
-- Tên miền dự kiến: https://laublog.vercel.app
+- Trang web: https://laublog.vercel.app
 - Repo: https://github.com/khahdihdz/laublog (nhánh `main`)
+
+## Logo và ảnh chia sẻ
+
+<img src="public/logo.png" alt="Logo Lẩu Blog" width="120" />
+
+- **Logo ứng dụng:** `public/logo.png` (512×512) — nồi lẩu nước dùng đỏ đen, đũa gắp tay cầm chơi game, trong nồi có cặp ngoặc `{}` của code và chiếc cờ lê của tool. Logo này là icon của trang web (favicon + apple-touch-icon), hiện ở header trang chủ và trong trang admin.
+- **Ảnh thumbnail chia sẻ:** `public/og-image.png` (1200×630) — ảnh ở đầu README này, tự hiện khi dán link blog lên Facebook/Zalo/mạng xã hội (thẻ `og:image`).
+- File nguồn của logo và thumbnail được giữ trong thư mục `assets-src/` để sau này sửa lại khi cần.
 
 ## Công nghệ
 
@@ -93,4 +103,4 @@ npm run start   # chạy bản production sau khi build
 
 ## Trạng thái
 
-Đã live tại https://laublog.vercel.app (project Vercel `laublog` nối repo này, nhánh `main` — push lên `main` là Vercel tự deploy lại). OAuth provider cho trang admin đã tích hợp sẵn trong code (`/api/auth`, `/api/callback`); còn chờ Blake làm thủ tục một lần ở mục "Thiết lập đăng nhập GitHub cho trang admin" phía trên để đăng nhập admin dùng được.
+Đã live tại https://laublog.vercel.app (project Vercel `laublog` nối repo này, nhánh `main` — push lên `main` là Vercel tự deploy lại). Logo ứng dụng mới (`public/logo.png`) và ảnh thumbnail chia sẻ mới (`public/og-image.png`, có mẫu nữ và chữ Lẩu Blog) đã được bổ sung và nối vào header, icon của trang web, trang admin và thẻ chia sẻ. OAuth provider cho trang admin đã tích hợp sẵn trong code (`/api/auth`, `/api/callback`); còn chờ Blake làm thủ tục một lần ở mục "Thiết lập đăng nhập GitHub cho trang admin" phía trên để đăng nhập admin dùng được.

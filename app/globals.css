@@ -46,6 +46,7 @@ img { max-width: 100%; height: auto; }
   gap: 12px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap;
 }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); min-width: 0; }
+.brand img { border-radius: 9px; display: block; }
 .brand:hover { text-decoration: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
 .brand-name { font-size: 1.35rem; font-weight: 800; }
