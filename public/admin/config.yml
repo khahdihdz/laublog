@@ -15,6 +15,11 @@ backend:
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
 
+# Đăng bài kiểu đơn giản: bấm Công bố là lên luôn, không qua board nhiều cột
+# của editorial_workflow (rất chật trên điện thoại). Đây cũng là mặc định của
+# Decap, ghi rõ ra để không ai bật nhầm sau này.
+publish_mode: simple
+
 site_url: https://laublog.vercel.app
 display_url: https://laublog.vercel.app
 logo_url: /logo.png
@@ -30,7 +35,10 @@ collections:
     extension: "md"
     format: "frontmatter"
     editor:
-      preview: true
+      # Tắt pane xem trước: Decap chia đôi editor/preview mỗi pane ~400px,
+      # trên điện thoại 390px pane preview đẩy cả trang tràn ngang gấp đôi.
+      # Tắt preview thì editor chiếm trọn chiều ngang, viết xong xem trên web thật.
+      preview: false
     fields:
       - { label: "Tiêu đề", name: "title", widget: "string" }
       - { label: "Ngày đăng", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
@@ -46,4 +54,11 @@ collections:
         default: "doi-song"
       - { label: "Thẻ (tags)", name: "tags", widget: "list", default: [] }
       - { label: "Ảnh đại diện (đường dẫn, không bắt buộc)", name: "image", widget: "string", required: false, default: "/og-image.png" }
-      - { label: "Nội dung", name: "body", widget: "markdown" }
+      - label: "Nội dung"
+        name: "body"
+        widget: "markdown"
+        # Toolbar rút gọn 9 nút hay dùng nhất (mặc định 13 nút gồm cả H1, H4–H6)
+        # cho vừa chiều ngang điện thoại; định dạng nâng cao vẫn gõ Markdown
+        # trực tiếp được. Trường "buttons" này có trong schema widget markdown
+        # của chính Decap 3.6.2 đóng gói trong repo.
+        buttons: ["bold", "italic", "heading-two", "heading-three", "link", "quote", "bulleted-list", "numbered-list", "code"]

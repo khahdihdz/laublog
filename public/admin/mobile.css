@@ -1,0 +1,193 @@
+/*
+ * Lẩu Blog — tối ưu giao diện quản trị Decap CMS cho điện thoại.
+ *
+ * Decap render chung document với trang admin này nên CSS ở đây áp được
+ * vào UI của nó. Selector bám theo "nhãn" emotion mà Decap 3.6.2 tự gắn
+ * trong class (ví dụ css-xxxx-AppHeader-css, css-xxxx-ToolbarContainer)
+ * — đã đo trực tiếp trên DOM thật của bản Decap đóng gói trong repo —
+ * dùng [class*="..."] để không phụ thuộc phần hash thay đổi theo build.
+ * Mọi luật đều nằm trong @media (max-width: 820px) trừ vài cải tiến chạm
+ * chung ở cuối file; màn hình máy tính giữ nguyên giao diện gốc.
+ */
+
+/* Vùng viết rộng rãi hơn trên mọi màn hình: ô soạn Markdown cao tối thiểu
+   ~45% chiều cao cửa sổ để không phải viết trong khung quá thấp. */
+#nc-root [contenteditable="true"] {
+  min-height: 45vh;
+}
+
+@media (max-width: 820px) {
+  /* --- Khóa tràn ngang toàn cục --- */
+  html,
+  body {
+    overflow-x: hidden;
+  }
+  #nc-root,
+  #nc-root [class*="AppMainContainer"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden;
+  }
+
+  /* --- Thanh header của app: co vừa màn hình, bỏ link trang web cho gọn --- */
+  #nc-root [class*="AppHeaderContent"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  #nc-root [class*="AppHeaderNavList"] {
+    min-width: 0 !important;
+    overflow-x: auto;
+  }
+  /* Chữ trên header không xuống dòng (xuống dòng làm header phình từ 56px
+     lên ~76px và lệch bố cục); đệm ngang của link nav thu lại cho đủ chỗ
+     avatar ở mép phải */
+  #nc-root [class*="AppHeaderNavLink"],
+  #nc-root [class*="AppHeaderButton"],
+  #nc-root [class*="AppHeaderQuickNewButton"] {
+    white-space: nowrap !important;
+  }
+  #nc-root [class*="AppHeaderNavLink"],
+  #nc-root [class*="AppHeaderButton"] {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  #nc-root [class*="AppHeaderActions"] {
+    min-width: 0 !important;
+    margin-left: auto !important;
+  }
+  #nc-root [class*="AppHeaderSiteLink"],
+  #nc-root [class*="AppHeaderTestRepoIndicator"] {
+    display: none !important;
+  }
+
+  /* --- Editor: một cột duy nhất, pane preview (nếu còn sót) ẩn hẳn --- */
+  #nc-root [class*="EditorContainer"],
+  #nc-root [class*="SplitPane"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #nc-root [class*="SplitPane"] {
+    flex-direction: column !important;
+  }
+  /* LƯU Ý: không được ẩn theo [class*="PreviewPaneContainer"] — Decap dùng
+     chung một styled-component tên "PreviewPaneContainer-ControlPaneContainer"
+     cho cả khung chứa form nhập liệu, ẩn theo substring đó là ẩn luôn form.
+     Pane preview đã tắt hẳn bằng editor.preview: false trong config.yml
+     nên không cần (và không được) ẩn bằng CSS nữa. */
+  #nc-root [class*="ControlPaneContainer"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 1 1 auto !important;
+    /* Thanh công cụ phía trên cao hơn sau khi xuống dòng — đệm thêm để
+       nhãn trường đầu tiên không bị bóng của thanh công cụ che khuất */
+    padding-top: 10px;
+  }
+  /* Cụm nút xem trước/xem code ở mép phải editor: ẩn trên điện thoại */
+  #nc-root [class*="ViewControls"] {
+    display: none !important;
+  }
+
+  /* --- Thanh công cụ editor (Quay lại / trạng thái / Công bố): xuống dòng
+         thay vì đẩy nút Công bố ra ngoài màn hình --- */
+  #nc-root [class*="ToolbarContainer"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    flex-wrap: wrap !important;
+    row-gap: 6px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  /* --- Các trường nhập: đệm hai bên vừa phải, chữ >= 16px để trình duyệt
+         điện thoại không tự phóng to khi chạm vào ô nhập --- */
+  #nc-root [class*="ControlContainer"],
+  #nc-root [class*="EditorControlBar"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #nc-root input,
+  #nc-root textarea,
+  #nc-root select,
+  #nc-root [contenteditable="true"] {
+    font-size: 16px !important;
+    max-width: 100% !important;
+  }
+
+  /* --- Nút bấm: đủ lớn để chạm (tối thiểu ~40px), toolbar Markdown tự
+         xuống dòng khi hết chỗ --- */
+  #nc-root [class*="StyledToolbarButton"] {
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+  #nc-root [class*="EditorControlBar"] {
+    flex-wrap: wrap !important;
+  }
+  #nc-root button:not([class*="ToggleContainer"]) {
+    min-height: 40px;
+  }
+
+  /* --- Trang danh sách bộ sưu tập: sidebar và nội dung chính xếp dọc
+         một cột (ngang nhau thì cột chính bị bóp còn ~74px, nút
+         "Bài viết mới" văng ra ngoài màn hình) --- */
+  #nc-root [class*="CollectionContainer"] {
+    flex-direction: column !important;
+    max-width: 100% !important;
+  }
+  /* width: auto + align-self: stretch để các cột giãn đúng bề ngang còn
+     lại sau margin của khung cha — ép width: 100% sẽ cộng thêm margin
+     hai bên và tràn ~18px. */
+  #nc-root [class*="CollectionMain"],
+  #nc-root [class*="CollectionTopContainer"] {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    align-self: stretch !important;
+  }
+  /* Sidebar của Decap là position: fixed bề ngang 250px và nội dung chính
+     chừa padding-left ~280px cho nó — trên điện thoại phải đưa sidebar về
+     static xếp trên cùng và bỏ padding đó, nếu không nội dung chính bị
+     bóp vào cột ~74px ở mép phải. */
+  #nc-root [class*="SidebarContainer"] {
+    position: static !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin-bottom: 16px;
+  }
+  #nc-root [class*="CollectionMain"] {
+    padding-left: 0 !important;
+  }
+  #nc-root [class*="PaginationMessage"],
+  #nc-root [class*="NoEntriesMessage"] {
+    width: auto !important;
+    max-width: 100% !important;
+  }
+
+  /* --- Danh sách bài viết: thẻ xếp một cột, không dàn ngang --- */
+  #nc-root [class*="ListCard"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* --- Hộp thoại (chọn ảnh, xác nhận xóa...): vừa trong màn hình --- */
+  .ReactModal__Content {
+    left: 12px !important;
+    right: 12px !important;
+    max-width: calc(100vw - 24px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .Toastify__toast-container {
+    width: calc(100vw - 24px) !important;
+    left: 12px !important;
+    right: 12px !important;
+  }
+}
