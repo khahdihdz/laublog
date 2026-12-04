@@ -86,6 +86,16 @@
     /* Thanh công cụ phía trên cao hơn sau khi xuống dòng — đệm thêm để
        nhãn trường đầu tiên không bị bóng của thanh công cụ che khuất */
     padding-top: 10px;
+    /* Căn lề hai bên cho vùng nhập nội dung (yêu cầu của Blake): Decap tự
+       có sẵn ~16px đệm ở pane ngoài nhưng các trường và khung soạn thảo
+       vẫn chạy gần sát mép, nhìn như full-bleed. Cộng thêm 16px đệm ngang
+       ở các pane lồng nhau này (pane trong vốn đệm 0) để nhãn, ô nhập và
+       khung Markdown lùi vào tổng cộng ~32px mỗi bên, viết như trên một
+       trang giấy. box-sizing: border-box + width/max-width 100% ở trên
+       giữ tổng bề ngang không tràn. */
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
   }
   /* Cụm nút xem trước/xem code ở mép phải editor: ẩn trên điện thoại */
   #nc-root [class*="ViewControls"] {
