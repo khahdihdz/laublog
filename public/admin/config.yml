@@ -1,0 +1,41 @@
+backend:
+  name: github
+  repo: khahdihdz/laublog
+  branch: main
+
+# Ảnh tải lên từ trang admin sẽ nằm trong repo, thư mục public/images/uploads
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+site_url: https://laublog.vercel.app
+display_url: https://laublog.vercel.app
+logo_url: /logo.svg
+
+locale: "vi"
+
+collections:
+  - name: "posts"
+    label: "Bài viết"
+    folder: "content/posts"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    editor:
+      preview: true
+    fields:
+      - { label: "Tiêu đề", name: "title", widget: "string" }
+      - { label: "Ngày đăng", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+      - { label: "Mô tả ngắn", name: "description", widget: "text" }
+      - label: "Chuyên mục"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Nhúng Game", value: "game" }
+          - { label: "Nhúng Tool", value: "tool" }
+          - { label: "Nhúng Code", value: "code" }
+          - { label: "Rau Sống Đời Thường", value: "doi-song" }
+        default: "doi-song"
+      - { label: "Thẻ (tags)", name: "tags", widget: "list", default: [] }
+      - { label: "Ảnh đại diện (đường dẫn, không bắt buộc)", name: "image", widget: "string", required: false, default: "/og-image.png" }
+      - { label: "Nội dung", name: "body", widget: "markdown" }
