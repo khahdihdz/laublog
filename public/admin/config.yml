@@ -53,6 +53,12 @@ collections:
           - { label: "Rau Sống Đời Thường", value: "doi-song" }
         default: "doi-song"
       - { label: "Thẻ (tags)", name: "tags", widget: "list", default: [] }
+      # Nguồn bài viết: mặc định "Lẩu Blog" cho bài gốc của blog; bài sưu
+      # tầm/dịch lại thì ghi tên nguồn và dán link của ĐÚNG bài viết gốc
+      # (không phải trang chủ của nguồn) vào "Link bài viết nguồn" — dòng
+      # "Nguồn: ..." cuối bài sẽ link thẳng tới bài gốc đó.
+      - { label: "Nguồn bài viết", name: "source", widget: "string", required: false, default: "Lẩu Blog" }
+      - { label: "Link bài viết nguồn", name: "sourceUrl", widget: "string", required: false, hint: "Link tới đúng bài viết gốc (để trống nếu là bài gốc của Lẩu Blog)" }
       # Ảnh thumbnail hiện trên thẻ bài ở trang chủ/chuyên mục và làm ảnh chia sẻ.
       # Không bắt buộc: bài không chọn ảnh sẽ tự dùng /og-image.png của blog.
       # Ảnh tải lên qua widget này nằm ở public/images/uploads (media_folder ở trên).

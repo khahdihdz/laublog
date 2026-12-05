@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPost, getAllPosts, categoryBySlug, formatDate, SITE } from "@/lib/posts";
+import ShareButton from "@/app/ShareButton";
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -39,6 +40,7 @@ export default async function PostPage({ params }) {
   const post = getPost(slug);
   if (!post) notFound();
   const cat = categoryBySlug(post.category);
+  const shareUrl = `${SITE.url}/bai-viet/${slug}`;
   return (
     <article className="post">
       <Link href="/" className="back-link">
@@ -57,9 +59,28 @@ export default async function PostPage({ params }) {
           </span>
         ))}
       </div>
+      <div className="share-row">
+        <ShareButton url={shareUrl} title={post.title} />
+      </div>
       <h1>{post.title}</h1>
       {post.description && <p className="post-desc">{post.description}</p>}
       <div className="post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+      <div className="share-row share-row-end">
+        <ShareButton url={shareUrl} title={post.title} />
+      </div>
+      <p className="post-source">
+        Nguồn:{" "}
+        {post.sourceUrl ? (
+          // Nguồn ngoài: link thẳng tới đúng bài viết gốc, mở tab mới.
+          <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer">
+            {post.source}
+          </a>
+        ) : (
+          // Bài gốc của Lẩu Blog: tên nguồn link về chính URL canonical
+          // của bài viết này (link nội bộ, không mở tab mới).
+          <a href={shareUrl}>{post.source}</a>
+        )}
+      </p>
     </article>
   );
 }
