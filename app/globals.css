@@ -121,8 +121,8 @@ img { max-width: 100%; height: auto; }
   background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
   padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
 }
-.post-thumb { display: block; border-radius: 12px; overflow: hidden; background: var(--surface-muted); }
-.post-thumb img {
+.post-thumb { display: block; position: relative; border-radius: 12px; overflow: hidden; background: var(--surface-muted); }
+.post-thumb > img {
   display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
 }
 .post-card h3 { margin: 0; font-size: 1.12rem; overflow-wrap: anywhere; }
@@ -134,6 +134,24 @@ img { max-width: 100%; height: auto; }
   padding: 2px 10px; font-weight: 600; font-size: 0.8rem;
 }
 .tag { font-size: 0.8rem; color: var(--muted); }
+
+/* Watermark chống đạo ảnh: badge logo blog + tên miền ở góc phải dưới
+   của mọi ảnh nội dung — ảnh trong thân bài (lib/posts.js bọc mỗi <img>
+   bằng .wm-wrap kèm badge) và thumbnail thẻ bài (component
+   app/WatermarkBadge.js chèn badge vào .post-thumb). Chỉ là lớp phủ
+   hiển thị, không sửa file ảnh gốc và không chặn thao tác (pointer-events:
+   none) nên bấm vào thẻ bài vẫn bình thường. */
+.wm-wrap { position: relative; display: block; }
+.post-body .wm-wrap > img { display: block; width: 100%; }
+.wm-badge {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(0, 0, 0, 0.55); color: #fff;
+  font-size: 11px; line-height: 1; letter-spacing: 0.02em;
+  padding: 4px 8px; border-radius: 999px;
+  pointer-events: none; white-space: nowrap;
+}
+.wm-badge .wm-badge-logo { height: 14px; width: auto; display: block; border-radius: 3px; }
 /* Dòng nguồn bài viết: dòng cuối cùng của bài, nằm dưới nút Chia sẻ cuối
    bài và căn sát lề phải. Cỡ chữ và màu lặng như dòng meta ngày/thẻ
    (.post-meta 0.82rem, màu --muted). */

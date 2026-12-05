@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { normalizeVi, formatDate } from "@/lib/text";
+import WatermarkBadge from "@/app/WatermarkBadge";
 
 export default function HomeClient({ posts, categories }) {
   const [query, setQuery] = useState("");
@@ -61,6 +62,7 @@ export default function HomeClient({ posts, categories }) {
             <article key={p.slug} className="post-card">
               <Link href={`/bai-viet/${p.slug}`} className="post-thumb" aria-label={p.title}>
                 <img src={p.image || "/images/posts/default-thumbnail.jpg"} alt={p.title} loading="lazy" />
+                <WatermarkBadge />
               </Link>
               <div className="post-meta">
                 <Link className="cat-badge" href={`/chuyen-muc/${p.category}`}>
