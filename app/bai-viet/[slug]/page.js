@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPost, getAllPosts, categoryBySlug, formatDate, SITE } from "@/lib/posts";
 import ShareButton from "@/app/ShareButton";
+import Comments from "@/app/Comments";
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -81,6 +82,11 @@ export default async function PostPage({ params }) {
           <a href={shareUrl}>{post.source}</a>
         )}
       </p>
+      <section className="comments-section">
+        <h2>Bình luận</h2>
+        <p className="comments-hint">Đăng nhập GitHub để tham gia bình luận.</p>
+        <Comments />
+      </section>
     </article>
   );
 }

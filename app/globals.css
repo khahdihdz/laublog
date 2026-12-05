@@ -138,6 +138,15 @@ img { max-width: 100%; height: auto; }
    bài và căn sát lề phải. Cỡ chữ và màu lặng như dòng meta ngày/thẻ
    (.post-meta 0.82rem, màu --muted). */
 .post-source { font-size: 0.82rem; color: var(--muted); margin: 10px 0 0; text-align: right; }
+/* Mục bình luận Giscus (component app/Comments.js): nằm sau dòng Nguồn ở
+   cuối bài, ngăn cách bằng đường kẻ như hàng Chia sẻ cuối bài. Iframe
+   giscus tự lo màu nền bên trong theo theme được gửi từ component, CSS ở
+   đây chỉ lo khoảng cách, tiêu đề và độ rộng đầy cột 720px của bài. */
+.comments-section { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--border); }
+.comments-section h2 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 6px; }
+.comments-hint { color: var(--muted); font-size: 0.92rem; margin: 0 0 16px; }
+.comments-box { min-height: 120px; }
+.comments-box iframe { width: 100%; border: 0; }
 .empty { color: var(--muted); padding: 24px 0 40px; }
 
 /* Post page — tự động căn lề 2 bên cho mọi bài viết qua layout chung này.
