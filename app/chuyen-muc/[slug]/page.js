@@ -39,7 +39,7 @@ export default async function CategoryPage({ params }) {
         <div className="post-list" style={{ marginTop: 20 }}>
           {posts.map((p) => (
             <article key={p.slug} className="post-card">
-              <Link href={`/bai/${p.slug}`} className="post-thumb" aria-label={p.title}>
+              <Link href={`/bai-viet/${p.slug}`} className="post-thumb" aria-label={p.title}>
                 <img src={p.image || "/images/posts/default-thumbnail.jpg"} alt={p.title} loading="lazy" />
               </Link>
               <div className="post-meta">
@@ -47,7 +47,7 @@ export default async function CategoryPage({ params }) {
                 <time dateTime={p.date || ""}>{formatDate(p.date)}</time>
               </div>
               <h3>
-                <Link href={`/bai/${p.slug}`}>{p.title}</Link>
+                <Link href={`/bai-viet/${p.slug}`}>{p.title}</Link>
               </h3>
               <p>{p.description}</p>
               {p.tags.length > 0 && (

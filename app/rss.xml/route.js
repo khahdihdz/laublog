@@ -15,8 +15,8 @@ export async function GET() {
       const cat = categoryBySlug(p.category);
       return `    <item>
       <title>${esc(p.title)}</title>
-      <link>${SITE.url}/bai/${p.slug}</link>
-      <guid>${SITE.url}/bai/${p.slug}</guid>
+      <link>${SITE.url}/bai-viet/${p.slug}</link>
+      <guid>${SITE.url}/bai-viet/${p.slug}</guid>
       <description>${esc(p.description)}</description>
       ${cat ? `<category>${esc(cat.name)}</category>` : ""}
       ${p.date ? `<pubDate>${new Date(p.date).toUTCString()}</pubDate>` : ""}

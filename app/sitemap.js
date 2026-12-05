@@ -12,7 +12,7 @@ export default function sitemap() {
       priority: 0.7,
     })),
     ...posts.map((p) => ({
-      url: `${SITE.url}/bai/${p.slug}`,
+      url: `${SITE.url}/bai-viet/${p.slug}`,
       lastModified: p.date ? new Date(p.date) : now,
       changeFrequency: "monthly",
       priority: 0.8,
