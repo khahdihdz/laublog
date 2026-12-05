@@ -11,6 +11,10 @@ Bạn có dám đẩy CPU lên 5.8 GHz không? **OC Simulator** là game giả l
 
 Địa chỉ chơi thử: **https://oc-sim.vercel.app**
 
+![Bảng điều khiển HWMonitor trong OC Simulator: xưởng ép xung với i3-10100F, GT 1030, nhiệt CPU 33°C, xung 3600 MHz và Vcore thực 1.020V](/images/posts/oc-sim-dashboard.jpg)
+
+*Bảng điều khiển HWMonitor ngay khi vào game: xưởng ép xung của bạn với dàn máy khởi đầu i3-10100F / GT 1030 / DDR4 8GB, nhiệt độ, xung và Vcore đều xem trực tiếp.*
+
 ## OC Simulator chơi như thế nào
 
 Bạn bắt đầu với dàn máy cơ bản **Intel Core i3-10100F / GT 1030 / DDR4 8GB** và **2.000.000 ₫** trong tay. Từ đó, vòng lặp của game rất quen với dân ép xung thật:
@@ -23,12 +27,20 @@ Bạn bắt đầu với dàn máy cơ bản **Intel Core i3-10100F / GT 1030 / 
 
 Cứ thế leo rank từ **Nghiệp Dư** lên **Huyền Thoại Ép Xung**.
 
+![Tab Stress Test trong OC Simulator với các mức thời lượng 10, 30, 60 giây, biểu đồ trực tiếp và mục kiểm tra trước khi test](/images/posts/oc-sim-stress-test.jpg)
+
+*Tab Stress Test: chọn thời lượng 10/30/60 giây, biểu đồ nhiệt — xung — Vcore vẽ trực tiếp khi test chạy, và ngay bên dưới là mục "Kiểm tra trước khi test" dự đoán kết quả trước khi bạn bấm Bắt đầu.*
+
 ## Vì sao game này dùng công thức thật
 
 Đây là phần mình chăm chút nhất. OC Simulator không cộng điểm kiểu ngẫu nhiên, nó mô phỏng đúng các nguyên lý ép xung ngoài đời:
 
 - **Công suất** tính theo `P = TDP × (f/f0) × (V/V0)²` — tăng volt thì điện ăn và nhiệt tăng theo cấp số nhân, không phải cộng tuyến tính.
 - **Vdroop và LLC (Load-Line Calibration):** Vcore bạn đặt trong BIOS sẽ tụt khi vào tải. LLC mức thấp tụt nhiều, mức cao ổn định hơn nhưng nóng hơn và dễ vọt volt khi xả tải.
+
+![Tab Ép Xung — BIOS Setup trong OC Simulator: CPU Multiplier ×36, BCLK 100 MHz, Vcore 1.080V và Power Limit PL2 117W, PL1 91W](/images/posts/oc-sim-bios.jpg)
+
+*Tab Ép Xung — BIOS Setup: Multiplier ×36, BCLK 100 MHz, Vcore 1.080V, Power Limit PL2 117W / PL1 91W. Mainboard H510M giới hạn BCLK tối đa 103 MHz và Vcore tối đa 1.30V — muốn đi xa hơn phải nâng cấp mainboard, đúng như ngoài đời.*
 - **Silicon Lottery:** mỗi con CPU có chất lượng silicon ngẫu nhiên từ 70–100. Cùng một mẫu CPU, silicon 90+ cần ít volt hơn hẳn silicon 70 cho cùng một mức xung. Chạy Benchmark một lần là lộ chỉ số silicon thật.
 - **Nhiệt độ và throttle:** TjMax là 100°C, nhưng qua 85°C là CPU đã bắt đầu throttle — xung thực thấp hơn xung đặt, điểm benchmark tụt dù con số trên giấy nhìn rất đẹp. Giữ Vcore dưới 1.35V là vùng an toàn để chạy lâu dài; trên 1.45V độ bền CPU tụt rất nhanh vì electromigration.
 - **Nguồn PSU:** hệ thống ăn trên 95% công suất PSU là có nguy cơ sập nguồn giữa lúc test, nên dân ép xung thật luôn chừa PSU dư khoảng 20%.
@@ -44,6 +56,10 @@ Crash trong game không đáng sợ: màn hình xanh luôn kèm phân tích nguy
 - **Hệ thống gợi ý ép xung:** panel Gợi Ý chỉ ra bước tiếp theo nên làm, kiểm tra trước khi test và dự đoán PASS / RISK / CERTAIN CRASH, kèm nút áp dụng một chạm. Người mới chưa từng ép xung cũng chơi được.
 - **Nhiệm vụ, giải đấu và thành tích** để có mục tiêu leo lâu dài, ngoài việc tự phá kỷ lục benchmark của chính mình.
 - **Tab Dịch Vụ — build máy và ép xung thuê:** nhận việc cho khách tìm tới xưởng. Khách mới ít vốn có thể nhận việc **Khởi nghiệp**: khách mang máy của họ tới, chỉ thuê ép xung/tối ưu hoặc tra keo tản nhiệt và vệ sinh — không cần mua linh kiện, không tốn tiền ứng trước, thù lao 200.000–800.000 ₫ mỗi việc. Uy tín càng cao, khách build máy lớn càng nhiều; giao trễ hạn thì mất uy tín và phải bồi thường.
+
+![Tab Dịch Vụ trong OC Simulator: danh sách khách đang chờ với ngân sách linh kiện, thù lao, yêu cầu Benchmark và xung CPU mục tiêu](/images/posts/oc-sim-dich-vu.jpg)
+
+*Tab Dịch Vụ: khách đang chờ với ngân sách linh kiện, thù lao, yêu cầu điểm Benchmark và xung CPU mục tiêu ghi rõ từng người — nhận việc nào, ứng tiền bao nhiêu là tính được ngay.*
 
 Game còn cài được như một app (**PWA**) vào điện thoại hoặc máy tính, chơi offline được sau lần mở đầu tiên, giao diện tiếng Việt hoàn toàn.
 
