@@ -86,7 +86,7 @@
     /* Thanh công cụ phía trên cao hơn sau khi xuống dòng — đệm thêm để
        nhãn trường đầu tiên không bị bóng của thanh công cụ che khuất */
     padding-top: 10px;
-    /* Căn lề hai bên cho vùng nhập nội dung (yêu cầu của Blake): Decap tự
+    /* Căn lề hai bên cho vùng nhập nội dung (yêu cầu của khahdihdz): Decap tự
        có sẵn ~16px đệm ở pane ngoài nhưng các trường và khung soạn thảo
        vẫn chạy gần sát mép, nhìn như full-bleed. Cộng thêm 16px đệm ngang
        ở các pane lồng nhau này (pane trong vốn đệm 0) để nhãn, ô nhập và
@@ -96,6 +96,27 @@
     padding-left: 16px;
     padding-right: 16px;
     box-sizing: border-box;
+  }
+  /* --- Khung soạn thảo nội dung (widget Markdown): đệm TRONG khung và
+         căn đều 2 lề cho chữ ---
+     Phần tử soạn thảo thật của Decap 3.6.2 là [data-slate-editor="true"]
+     (đã xác minh trên DOM thật của bản admin test-repo: cả chế độ
+     "Văn bản định dạng" lẫn chế độ "Markdown" thô đều dùng chung phần tử
+     này — container chỉ đổi class cms-editor-visual <-> cms-editor-raw,
+     không có textarea riêng — nên một luật này áp cho cả hai chế độ).
+     Decap gốc đã có sẵn 20px đệm trong khung; cộng thêm ~20px nữa
+     (tổng 40px mỗi bên) để chữ lùi hẳn vào trong khung như trang giấy.
+     text-align: justify là căn đều 2 lề: mép phải của các dòng thẳng
+     hàng thay vì răng cưa như căn trái mặc định; áp cả cho các khối con
+     trực tiếp vì Decap có thể đã gán sẵn căn trái trên từng khối. */
+  #nc-root [data-slate-editor="true"] {
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+    box-sizing: border-box;
+  }
+  #nc-root [data-slate-editor="true"],
+  #nc-root [data-slate-editor="true"] > * {
+    text-align: justify;
   }
   /* Cụm nút xem trước/xem code ở mép phải editor: ẩn trên điện thoại */
   #nc-root [class*="ViewControls"] {
