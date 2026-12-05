@@ -11,6 +11,10 @@ Nghe nhạc hay mà không biết tên bài là chuyện ai cũng từng gặp. 
 
 Địa chỉ dùng thử: **https://findmusik.vercel.app**
 
+![Màn hình chính FindMusik: nút micro lớn ở giữa để ghi âm 10 giây, sóng âm bên dưới và khung tải file nhạc MP3, WAV, M4A lên](/images/posts/findmusik-trang-chu.png)
+
+*Màn hình chính của FindMusik: chạm nút micro để app nghe 10 giây rồi tìm tên bài, hoặc kéo thả file nhạc vào khung bên dưới — không cần micro vẫn nhận diện được bằng file.*
+
 ## FindMusik làm được gì
 
 - **Ghi âm 10 giây** bằng micro của điện thoại, có sóng âm trực quan trong lúc ghi, rồi gửi đi nhận diện.
@@ -19,12 +23,20 @@ Nghe nhạc hay mà không biết tên bài là chuyện ai cũng từng gặp. 
 - Lưu **lịch sử 50 lần nhận diện gần nhất** ngay trên máy của bạn, tìm lại bằng ô tìm kiếm không dấu.
 - Giao diện **tiếng Việt và tiếng Anh**, tự nhận diện ngôn ngữ trình duyệt, hiển thị tốt trên điện thoại, máy tính bảng và máy tính.
 
+![Trang Lịch sử nhận diện của FindMusik khi chưa có bài nào: ô tìm kiếm không dấu và nút Xóa toàn bộ](/images/posts/findmusik-lich-su.png)
+
+*Trang Lịch sử nhận diện: tối đa 50 kết quả gần nhất được lưu ngay trên máy của bạn, đóng trang mở lại vẫn còn, có ô tìm lại không cần gõ dấu và nút xóa toàn bộ. Ảnh này chụp lúc lịch sử còn trống.*
+
 ## Bên trong nó chạy như thế nào
 
 FindMusik dùng hai dịch vụ nhận diện thật:
 
 - **AudD** là engine chính cho cả ghi âm micro lẫn tải file. Bạn tự nhập token AudD của mình trong mục Cài đặt của webapp — token chỉ lưu trên trình duyệt của bạn.
 - **AcoustID** là phương án dự phòng cho phần tải file: webapp tạo vân tay âm thanh Chromaprint ngay trong trình duyệt rồi tra cứu qua AcoustID. Ghi âm micro ngoài môi trường ồn thì AudD vẫn là lựa chọn chính, vì AcoustID yếu hơn với âm thanh thu trực tiếp nhiều tạp âm.
+
+![Mục Cài đặt của FindMusik: ô nhập API token AudD, mục chọn engine ưu tiên và ô nhập API key AcoustID](/images/posts/findmusik-cai-dat.png)
+
+*Mục Cài đặt: nhập API token AudD và API key AcoustID của riêng bạn, chọn engine ưu tiên (để Tự động là dễ nhất) — token và key chỉ lưu trong localStorage trên trình duyệt của bạn, không qua máy chủ trung gian nào.*
 
 Khi chưa có token nào, FindMusik chạy ở **chế độ Demo và luôn ghi nhãn Demo rõ ràng** trên kết quả mẫu, để không ai nhầm đó là kết quả nhận diện thật. Có token thật thì kết quả là kết quả thật.
 
