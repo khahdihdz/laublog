@@ -135,23 +135,40 @@ img { max-width: 100%; height: auto; }
 }
 .tag { font-size: 0.8rem; color: var(--muted); }
 
-/* Watermark chống đạo ảnh: badge logo blog + tên miền ở góc phải dưới
-   của mọi ảnh nội dung — ảnh trong thân bài (lib/posts.js bọc mỗi <img>
-   bằng .wm-wrap kèm badge) và thumbnail thẻ bài (component
-   app/WatermarkBadge.js chèn badge vào .post-thumb). Chỉ là lớp phủ
-   hiển thị, không sửa file ảnh gốc và không chặn thao tác (pointer-events:
-   none) nên bấm vào thẻ bài vẫn bình thường. */
-.wm-wrap { position: relative; display: block; }
+/* Watermark chống đạo ảnh: lớp họa tiết lặp chéo phủ kín toàn bộ ảnh
+   nội dung — ảnh trong thân bài (lib/posts.js bọc mỗi <img> bằng
+   .wm-wrap kèm lớp .wm-pattern) và thumbnail thẻ bài (component
+   app/WatermarkBadge.js chèn lớp họa tiết vào .post-thumb). Họa tiết
+   nền trong suốt hoàn toàn (không nền pill): các ô logo + tên miền xếp
+   lưới rồi xoay -30deg, chữ trắng mờ kèm bóng tối nhẹ để nhìn thấy
+   được trên cả ảnh sáng lẫn ảnh tối, kiểu watermark stock-photo. Lớp
+   họa tiết phình ra -50% mỗi phía để khi xoay vẫn phủ kín các góc ảnh,
+   phần thừa bị .wm-wrap / .post-thumb cắt bằng overflow: hidden. Chỉ
+   là lớp phủ hiển thị, không sửa file ảnh gốc và không chặn thao tác
+   (pointer-events: none) nên bấm vào thẻ bài vẫn bình thường. */
+.wm-wrap { position: relative; display: block; overflow: hidden; border-radius: 10px; }
 .post-body .wm-wrap > img { display: block; width: 100%; }
-.wm-badge {
-  position: absolute; right: 10px; bottom: 10px; z-index: 2;
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(0, 0, 0, 0.55); color: #fff;
-  font-size: 11px; line-height: 1; letter-spacing: 0.02em;
-  padding: 4px 8px; border-radius: 999px;
-  pointer-events: none; white-space: nowrap;
+.wm-pattern {
+  position: absolute; inset: -50%; z-index: 2;
+  display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: flex-start;
+  transform: rotate(-30deg);
+  opacity: 0.3;
+  pointer-events: none;
 }
-.wm-badge .wm-badge-logo { height: 14px; width: auto; display: block; border-radius: 3px; }
+.wm-item {
+  flex: 0 0 132px; height: 92px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  color: #fff; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: 0.02em;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+.wm-item .wm-item-logo {
+  height: 16px; width: auto; display: block; border-radius: 3px;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.5));
+}
+/* Thumbnail thẻ bài nhỏ hơn ảnh thân bài nên ô họa tiết thu nhỏ theo. */
+.wm-pattern--thumb .wm-item { flex-basis: 104px; height: 72px; font-size: 9.5px; gap: 4px; }
+.wm-pattern--thumb .wm-item .wm-item-logo { height: 13px; }
 /* Dòng nguồn bài viết: dòng cuối cùng của bài, nằm dưới nút Chia sẻ cuối
    bài và căn sát lề phải. Cỡ chữ và màu lặng như dòng meta ngày/thẻ
    (.post-meta 0.82rem, màu --muted). */
