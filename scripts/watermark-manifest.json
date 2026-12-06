@@ -1,0 +1,54 @@
+{
+  "public/images/posts/default-thumbnail.jpg": {
+    "pristine": "87cef5c7e178b6b2011b5c222c382e59d82baabe44f1e1f6bf7c90af935c815d",
+    "watermarked": "9d1a2ddc08ff3bb74931474e7397b41997a135deb0a86ee7d589d9694ff8171d"
+  },
+  "public/images/posts/findmusik-cai-dat.png": {
+    "pristine": "b1f0356477e13e47c974c51e7fdc8b80ca3f1139962e2a739bd7010f9ebaca1f",
+    "watermarked": "d132e963c307f1cb16b6a697382659cdc89fc4d66cb460a6d0f761026b9dea44"
+  },
+  "public/images/posts/findmusik-lich-su.png": {
+    "pristine": "ebda910421c8941cf2b09b89d7f70594a4e4ee4ac2ccbef5b60999b2f86aa04a",
+    "watermarked": "dabe269ed1ed40e223159d9c4b2983656d6acd97d597cd2fd29298e552755d0d"
+  },
+  "public/images/posts/findmusik-thumbnail.png": {
+    "pristine": "327c9f0ff5c3b8556029a2b1e0463e37d50e529b6bd7b9c05775eb1b2965ad34",
+    "watermarked": "fe42d2a747b3b640e093eb00463593aa1d0dd13c2a24a109b2cbd2ba9fd74c32"
+  },
+  "public/images/posts/findmusik-trang-chu.png": {
+    "pristine": "851fdc40c78cd4d16a90fbb60adf4ecdd9985efc50a3687c8501161253c881ba",
+    "watermarked": "8daa9249cb5311ae6fd8d616cd9c32a7003f4f1188f71d9b86c82622607698eb"
+  },
+  "public/images/posts/muse-dang-ky.jpg": {
+    "pristine": "e99e9b391766dac5b8a4bffa65ee5cbcb1ac0a23f85ee93e6aaf848c8bcdc6e8",
+    "watermarked": "6a6cdf3d91aae5484b26b0f30ba88b8437a1b125345532da7a2022bda9dbc781"
+  },
+  "public/images/posts/muse-google-play.jpg": {
+    "pristine": "0d413fc7b7fbced5866bada4bd2f604eeb0b4518baf85af6f8f00965304769b3",
+    "watermarked": "f195ecfde4a62c6d7e50a83974c064b1e29a7647b200c76c44af32786a1e04df"
+  },
+  "public/images/posts/muse-invite-thumbnail.jpg": {
+    "pristine": "17e80ce61d78327882f92ec4fbc7be50c760fc7f813e3309cd72f7b10955019b",
+    "watermarked": "a0837470f057ac48ec4d31fd7dac44612c06f6cd1a5bf4fb8970d87cf683b1be"
+  },
+  "public/images/posts/oc-sim-bios.jpg": {
+    "pristine": "0779212ddb187d9851d8570cff9c4ccef31089d411aa2460f3745e8abbea9406",
+    "watermarked": "460bfd67d69675d715da7badcbba8f7de73dc22fd85af75ac37b967a2fd208bd"
+  },
+  "public/images/posts/oc-sim-dashboard.jpg": {
+    "pristine": "537447ed926be95d37fda8c50eb689e6ac1b839aee4e5431252f75876be14fd8",
+    "watermarked": "34e4829e003c7e34bccc1c3a1dfd12065244f8f81f8bca10066a367755ae1d0e"
+  },
+  "public/images/posts/oc-sim-dich-vu.jpg": {
+    "pristine": "984f173243eefebceb2034716c5f93f94ef9f1462c341bcb8100785809510060",
+    "watermarked": "098981bf9cd661b8ccbec04794d8491cd5e586fedc57a61c414045ef00c0de24"
+  },
+  "public/images/posts/oc-sim-stress-test.jpg": {
+    "pristine": "1ced4da85122281a539ea8d7aa7e3e583e4758f3e2af220615e4a0e58b20f0e1",
+    "watermarked": "a8754448827be770f5b07eb7d50a2603b10bd48346ca9178dd4baf9b21c91fa8"
+  },
+  "public/images/posts/oc-simulator-thumbnail.jpg": {
+    "pristine": "0fc4f71d54358d49e1e0642f6266ecec9773990f2957ab0405ae33e816de906d",
+    "watermarked": "81644488e1a8e4d8e7f526ed156dd3ce348e2e22b3fecec25fb31d88aa2e2316"
+  }
+}

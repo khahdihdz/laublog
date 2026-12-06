@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPosts, CATEGORIES, categoryBySlug, formatDate, SITE } from "@/lib/posts";
-import WatermarkBadge from "@/app/WatermarkBadge";
 
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ slug: c.slug }));
@@ -42,7 +41,6 @@ export default async function CategoryPage({ params }) {
             <article key={p.slug} className="post-card">
               <Link href={`/bai-viet/${p.slug}`} className="post-thumb" aria-label={p.title}>
                 <img src={p.image || "/images/posts/default-thumbnail.jpg"} alt={p.title} loading="lazy" />
-                <WatermarkBadge />
               </Link>
               <div className="post-meta">
                 <span className="cat-badge">{cat.name}</span>
