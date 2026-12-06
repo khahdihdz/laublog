@@ -135,6 +135,25 @@ img { max-width: 100%; height: auto; }
 }
 .tag { font-size: 0.8rem; color: var(--muted); }
 
+/* Phân trang danh sách bài viết (component app/PaginatedPosts.js, dùng
+   chung trang chủ và trang chuyên mục). scroll-margin-top chừa chỗ cho
+   header sticky khi cuộn danh sách vào tầm nhìn lúc đổi trang. Nút cao
+   tối thiểu 40px, trang hiện tại dùng màu accent của site; màu lấy từ
+   biến theme nên đúng ở cả giao diện sáng và tối. */
+.paginated-posts { scroll-margin-top: 84px; }
+.pager {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  justify-content: center; padding: 4px 0 36px;
+}
+.pager-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  min-width: 40px; min-height: 40px; padding: 6px 12px; border-radius: 999px;
+  cursor: pointer; font-size: 0.92rem; font-family: inherit; line-height: 1.2;
+}
+.pager-btn:hover:not(:disabled) { border-color: var(--accent-2); color: var(--accent); }
+.pager-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 700; }
+.pager-btn:disabled { opacity: 0.45; cursor: default; }
+
 /* Dòng nguồn bài viết: dòng cuối cùng của bài, nằm dưới nút Chia sẻ cuối
    bài và căn sát lề phải. Cỡ chữ và màu lặng như dòng meta ngày/thẻ
    (.post-meta 0.82rem, màu --muted). */

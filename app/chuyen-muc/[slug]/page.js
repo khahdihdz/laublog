@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllPosts, CATEGORIES, categoryBySlug, formatDate, SITE } from "@/lib/posts";
+import { getAllPosts, CATEGORIES, categoryBySlug, SITE } from "@/lib/posts";
+import PaginatedPosts from "@/app/PaginatedPosts";
 
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ slug: c.slug }));
@@ -36,32 +36,13 @@ export default async function CategoryPage({ params }) {
       {posts.length === 0 ? (
         <p className="empty">Chuyên mục này chưa có bài nào. Món này sắp lên nồi, quay lại sau nhé.</p>
       ) : (
-        <div className="post-list" style={{ marginTop: 20 }}>
-          {posts.map((p) => (
-            <article key={p.slug} className="post-card">
-              <Link href={`/bai-viet/${p.slug}`} className="post-thumb" aria-label={p.title}>
-                <img src={p.image || "/images/posts/default-thumbnail.jpg"} alt={p.title} loading="lazy" />
-              </Link>
-              <div className="post-meta">
-                <span className="cat-badge">{cat.name}</span>
-                <time dateTime={p.date || ""}>{formatDate(p.date)}</time>
-              </div>
-              <h3>
-                <Link href={`/bai-viet/${p.slug}`}>{p.title}</Link>
-              </h3>
-              <p>{p.description}</p>
-              {p.tags.length > 0 && (
-                <div>
-                  {p.tags.map((t) => (
-                    <span key={t} className="tag">
-                      #{t}{" "}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
+        <PaginatedPosts
+          posts={posts.map(({ content, ...rest }) => rest)}
+          categories={CATEGORIES}
+          resetKey={slug}
+          badgeAsLink={false}
+          listStyle={{ marginTop: 20 }}
+        />
       )}
     </>
   );

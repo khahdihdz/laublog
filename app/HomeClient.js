@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
-import { normalizeVi, formatDate } from "@/lib/text";
+import { normalizeVi } from "@/lib/text";
+import PaginatedPosts from "./PaginatedPosts";
 
 export default function HomeClient({ posts, categories }) {
   const [query, setQuery] = useState("");
@@ -56,34 +56,11 @@ export default function HomeClient({ posts, categories }) {
       {filtered.length === 0 ? (
         <p className="empty">Chưa có bài nào khớp. Thử từ khóa khác hoặc chọn “Tất cả món” nhé.</p>
       ) : (
-        <div className="post-list">
-          {filtered.map((p) => (
-            <article key={p.slug} className="post-card">
-              <Link href={`/bai-viet/${p.slug}`} className="post-thumb" aria-label={p.title}>
-                <img src={p.image || "/images/posts/default-thumbnail.jpg"} alt={p.title} loading="lazy" />
-              </Link>
-              <div className="post-meta">
-                <Link className="cat-badge" href={`/chuyen-muc/${p.category}`}>
-                  {catName(p.category)}
-                </Link>
-                <time dateTime={p.date || ""}>{formatDate(p.date)}</time>
-              </div>
-              <h3>
-                <Link href={`/bai-viet/${p.slug}`}>{p.title}</Link>
-              </h3>
-              <p>{p.description}</p>
-              {p.tags && p.tags.length > 0 && (
-                <div>
-                  {p.tags.map((t) => (
-                    <span key={t} className="tag">
-                      #{t}{" "}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
+        <PaginatedPosts
+          posts={filtered}
+          categories={categories}
+          resetKey={`${cat}|${query}`}
+        />
       )}
     </>
   );
