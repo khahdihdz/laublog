@@ -13,11 +13,16 @@ tags: ["co-dau-giay-9", "viet-hoa", "menu-mod", "android", "apk", "giai-do", "ki
 
 👉 Tải APK bản VI-MOD v10 tại Gofile: **[Tải Cô Dâu Giấy 9 việt hóa](https://gofile.io/d/p5F7Qm6e)**
 
+👉 Link dự phòng tại Pixeldrain: **[Tải Cô Dâu Giấy 9 việt hóa — Pixeldrain](https://pixeldrain.com/u/T1t71s4e)**
+
 Liên kết tải để sao chép:
 
 ```
 https://gofile.io/d/p5F7Qm6e
+https://pixeldrain.com/u/T1t71s4e
 ```
+
+Hai liên kết đều là cùng một file `CoDauGiay9_GiacMongLaPhu_VI-MOD-v10.apk`; nếu một nơi tải chậm hoặc không mở được, bạn dùng nơi còn lại.
 
 ![Ảnh chụp thật trong game Cô Dâu Giấy 9: Giấc Mộng La Phù bản việt hóa và menu MOD, tải APK Android](https://play.laublog.cv/thumbnail/co-dau-giay-9.png?v=3)
 
@@ -71,7 +76,7 @@ Game đi theo tuyến giải đố cố định, không có hệ thống lựa c
 
 ## Cách cài đặt
 
-1. Tải file APK từ **[liên kết Gofile](https://gofile.io/d/p5F7Qm6e)** hoặc nút **Tải APK** trên [trang game Lẩu Game](https://play.laublog.cv/game/co-dau-giay-9#tai-xuong).
+1. Tải file APK từ **[liên kết Gofile](https://gofile.io/d/p5F7Qm6e)**, **[link dự phòng Pixeldrain](https://pixeldrain.com/u/T1t71s4e)** hoặc nút **Tải APK** trên [trang game Lẩu Game](https://play.laublog.cv/game/co-dau-giay-9#tai-xuong).
 2. Mở file vừa tải và cài đặt. Nếu Android hỏi, hãy cho phép cài ứng dụng từ trình duyệt hoặc ứng dụng quản lý tệp mà bạn đang dùng.
 3. Nếu máy đang có **bản gốc tiếng Trung**, hãy sao lưu dữ liệu nếu có thể rồi gỡ bản gốc trước khi cài, vì bản việt hóa được ký bằng chứng chỉ khác và có nguy cơ mất dữ liệu lưu của bản gốc.
 4. Nếu đang dùng **bản VI-MOD cũ**, cài đè bản v10 lên để giữ dữ liệu, không cần gỡ.
