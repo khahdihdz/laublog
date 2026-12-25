@@ -3,7 +3,7 @@ title: "Cô Dâu Giấy 9: Giấc Mộng La Phù — bản việt hóa + menu MO
 date: 2026-12-25
 description: "Cô Dâu Giấy 9 đã được việt hóa đầy đủ thoại, giao diện và phụ đề, kèm menu MOD nhỏ kéo thả được. Xem giới thiệu, thông tin file APK v10 và tải game cho Android 7.0 trở lên."
 category: game
-image: "https://play.laublog.cv/thumbnail/co-dau-giay-9.png?v=2"
+image: "https://play.laublog.cv/thumbnail/co-dau-giay-9.png?v=3"
 tags: ["co-dau-giay-9", "viet-hoa", "menu-mod", "android", "apk", "giai-do", "kinh-di"]
 ---
 
@@ -19,9 +19,9 @@ Liên kết tải để sao chép:
 https://gofile.io/d/p5F7Qm6e
 ```
 
-![Ảnh giới thiệu Cô Dâu Giấy 9: Giấc Mộng La Phù bản việt hóa và menu MOD, tải APK Android](https://play.laublog.cv/thumbnail/co-dau-giay-9.png?v=2)
+![Ảnh chụp thật trong game Cô Dâu Giấy 9: Giấc Mộng La Phù bản việt hóa và menu MOD, tải APK Android](https://play.laublog.cv/thumbnail/co-dau-giay-9.png?v=3)
 
-*Ảnh giới thiệu bản việt hóa trên Lẩu Game. Game cũng đã có mặt trong [menu game Lẩu Game](https://play.laublog.cv/play) ở mục “Game Android việt hóa — tải APK” và trong [danh sách tất cả game](https://play.laublog.cv/games).*
+*Ảnh chụp thật trong game bản việt hóa trên Lẩu Game. Game cũng đã có mặt trong [menu game Lẩu Game](https://play.laublog.cv/play) ở mục “Game Android việt hóa — tải APK” và trong [danh sách tất cả game](https://play.laublog.cv/games).*
 
 ## Bản việt hóa này có gì
 
@@ -33,13 +33,13 @@ https://gofile.io/d/p5F7Qm6e
 
 Chữ vẽ trực tiếp trong cảnh game như bùa, biển hiệu, thư, báo và manh mối chụp cảnh vẫn giữ nguyên vì đó là một phần của cảnh và câu đố; phần giải thích xung quanh đã được việt hóa. Ký tự đố đặc biệt cũng được giữ kèm phiên âm để bạn đối chiếu trong game.
 
-![Ảnh giới thiệu ga tàu La Phù trong Cô Dâu Giấy 9](https://play.laublog.cv/images/games/co-dau-giay-9/shot-1.svg)
+![Ảnh chụp thật trong game Cô Dâu Giấy 9: thoại tiếng Việt ở ga tàu La Phù](https://play.laublog.cv/images/games/co-dau-giay-9/shot-1.svg?v=3)
 
-*Ga tàu La Phù — nơi nhiều manh mối của câu chuyện bắt đầu.*
+*Ảnh chụp thật trong game: ga tàu La Phù, thoại tiếng Việt và nút MOD ở mép trái — nơi nhiều manh mối của câu chuyện bắt đầu.*
 
-![Ảnh giới thiệu cô gái trong mơ trong Cô Dâu Giấy 9](https://play.laublog.cv/images/games/co-dau-giay-9/shot-2.svg)
+![Ảnh chụp thật trong game Cô Dâu Giấy 9: đường ray và thoại tiếng Việt của cô gái trong mơ](https://play.laublog.cv/images/games/co-dau-giay-9/shot-2.svg?v=3)
 
-*Cô gái trong mơ, nhân vật bạn sẽ gặp lại nhiều lần trong hành trình.*
+*Ảnh chụp thật trong game: đường ray về La Phù và thoại tiếng Việt của cô gái trong mơ, nhân vật bạn sẽ gặp lại nhiều lần trong hành trình.*
 
 ## Menu MOD gồm những gì
 
