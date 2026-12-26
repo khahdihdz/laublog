@@ -3,7 +3,7 @@ title: "Cô Dâu Giấy 9: Giấc Mộng La Phù — bản việt hóa + menu MO
 date: 2026-12-25
 description: "Cô Dâu Giấy 9 đã được việt hóa đầy đủ thoại, giao diện và phụ đề, kèm menu MOD nhỏ kéo thả được. Xem giới thiệu, thông tin file APK v10 và tải game cho Android 7.0 trở lên."
 category: game
-image: "https://play.laublog.cv/thumbnail/co-dau-giay-9.png?v=3"
+image: "https://play.laublog.cv/thumbnail/co-dau-giay-9.png?v=4"
 tags: ["co-dau-giay-9", "viet-hoa", "menu-mod", "android", "apk", "giai-do", "kinh-di"]
 ---
 
@@ -24,9 +24,9 @@ https://pixeldrain.com/u/T1t71s4e
 
 Hai liên kết đều là cùng một file `CoDauGiay9_GiacMongLaPhu_VI-MOD-v10.apk`; nếu một nơi tải chậm hoặc không mở được, bạn dùng nơi còn lại.
 
-![Ảnh chụp thật trong game Cô Dâu Giấy 9: Giấc Mộng La Phù bản việt hóa và menu MOD, tải APK Android](https://play.laublog.cv/thumbnail/co-dau-giay-9.png?v=3)
+![Ảnh đại sứ Cô Dâu Giấy 9: Giấc Mộng La Phù bản việt hóa và menu MOD, tải APK Android](https://play.laublog.cv/thumbnail/co-dau-giay-9.png?v=4)
 
-*Ảnh chụp thật trong game bản việt hóa trên Lẩu Game. Game cũng đã có mặt trong [menu game Lẩu Game](https://play.laublog.cv/play) ở mục “Game Android việt hóa — tải APK” và trong [danh sách tất cả game](https://play.laublog.cv/games).*
+*Ảnh đại sứ của bản việt hóa trên Lẩu Game; ảnh chụp thật trong game ở ngay bên dưới. Game cũng đã có mặt trong [menu game Lẩu Game](https://play.laublog.cv/play) ở mục “Game Android việt hóa — tải APK” và trong [danh sách tất cả game](https://play.laublog.cv/games).*
 
 ## Bản việt hóa này có gì
 
